@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="Tracker rutinitas harian dan perkembangan pribadi.">
+  <title>My Life Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✳</div>
+        <div><div class="brand-name">MY LIFE TRACKER</div><div class="brand-sub">SMALL STEPS, EVERY DAY</div></div>
+      </div>
+      <button class="icon-btn" id="installBtn" hidden aria-label="Install app" title="Pasang aplikasi">⇩</button>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div class="eyebrow" id="todayLabel">PERSONAL DASHBOARD</div>
+        <h1 id="greeting">Make today count.</h1>
+        <p class="muted">Nggak harus sempurna. Yang penting terus bergerak.</p>
+        <div class="progress-head"><span>PROGRES HARI INI</span><strong id="todayPercent">0%</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="todayBar"></div></div>
+        <div class="hero-foot"><span id="todayCount">0 dari 14 aktivitas selesai</span><span class="dot-live">● TRACKING</span></div>
+      </section>
+
+      <nav class="tabs" aria-label="Navigasi utama">
+        <button class="tab active" data-tab="today">Hari ini</button>
+        <button class="tab" data-tab="calendar">Kalender</button>
+        <button class="tab" data-tab="history">Riwayat</button>
+        <button class="tab" data-tab="stats">Statistik</button>
+      </nav>
+
+      <section class="view active" id="view-today">
+        <div class="section-heading">
+          <div><div class="eyebrow">DAILY ROUTINE</div><h2 id="selectedDateTitle">Rutinitas hari ini</h2></div>
+          <button class="text-btn" id="jumpToday">Ke hari ini ↗</button>
+        </div>
+        <div class="date-strip panel">
+          <button class="round-btn" id="prevDay" aria-label="Hari sebelumnya">‹</button>
+          <div class="date-center"><strong id="selectedDateLong">21 Desember 2026</strong><span id="selectedDayStatus">Belum ada aktivitas dicentang</span></div>
+          <button class="round-btn" id="nextDay" aria-label="Hari berikutnya">›</button>
+        </div>
+        <div id="routineList"></div>
+        <div class="note panel"><span class="note-icon">✦</span><div><strong>Ingat</strong><p>Kalau hari ini terasa berat, pilih yang paling penting. Istirahat juga bagian dari progres.</p></div></div>
+      </section>
+
+      <section class="view" id="view-calendar">
+        <div class="section-heading"><div><div class="eyebrow">YOUR MONTH</div><h2>Kalender aktivitas</h2></div></div>
+        <div class="panel calendar-panel">
+          <div class="month-head"><button class="round-btn" id="prevMonth">‹</button><h3 id="monthTitle">Desember 2026</h3><button class="round-btn" id="nextMonth">›</button></div>
+          <div class="calendar-grid weekdays"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="legend"><span><i class="legend-dot full"></i> Selesai semua</span><span><i class="legend-dot partial"></i> Ada progres</span><span><i class="legend-dot"></i> Belum dicatat</span></div>
+        </div>
+        <div class="panel selected-summary" id="calendarSummary"></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="section-heading"><div><div class="eyebrow">LOOK BACK</div><h2>Riwayat aktivitas</h2></div></div>
+        <p class="muted intro">Pilih catatan tanggal sebelumnya untuk melihat apa yang sudah kamu lakukan.</p>
+        <div id="historyList"></div>
+      </section>
+
+      <section class="view" id="view-stats">
+        <div class="section-heading"><div><div class="eyebrow">KEEP GROWING</div><h2>Statistik pribadi</h2></div></div>
+        <div class="stats-grid">
+          <div class="stat-card panel"><span>AKTIVITAS SELESAI</span><strong id="statTasks">0</strong><small>Total semua tanggal</small></div>
+          <div class="stat-card panel"><span>HARI TERCATAT</span><strong id="statDays">0</strong><small>Ada minimal 1 centang</small></div>
+          <div class="stat-card panel"><span>HARI LENGKAP</span><strong id="statPerfect">0</strong><small>Semua rutinitas selesai</small></div>
+          <div class="stat-card panel"><span>RATA-RATA</span><strong id="statAverage">0%</strong><small>Dari hari yang tercatat</small></div>
+        </div>
+        <div class="panel stat-note"><div class="eyebrow">MONTHLY REFLECTION</div><h3>Evaluasi bulan ini</h3><p class="muted">Apa satu hal kecil yang ingin kamu pertahankan bulan depan?</p><textarea id="reflection" placeholder="Tulis catatanmu di sini..."></textarea><div class="save-row"><span id="reflectionStatus">Tersimpan otomatis di perangkat ini</span></div></div>
+        <div class="panel data-panel"><div><strong>Data pribadimu</strong><p class="muted">Simpan salinan data sebagai backup atau pindahkan ke perangkat lain.</p></div><div class="button-row"><button class="secondary-btn" id="exportBtn">Ekspor backup</button><label class="secondary-btn file-label">Impor backup<input type="file" id="importFile" accept="application/json"></label></div><button class="danger-link" id="clearBtn">Hapus semua data aplikasi</button></div>
+      </section>
+    </main>
+    <footer>MY LIFE TRACKER <span>•</span> BUILD YOUR OWN PACE</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

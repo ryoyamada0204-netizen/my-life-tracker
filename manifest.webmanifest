@@ -1,0 +1,19 @@
+{
+  "name": "My Life Tracker",
+  "short_name": "Life Tracker",
+  "description": "Tracker rutinitas harian dan perkembangan pribadi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d110e",
+  "theme_color": "#101411",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
